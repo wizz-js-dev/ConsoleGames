@@ -2,20 +2,12 @@ body{
     background-color: black;
 }
 main {
-display: none;
-}
-.console-display {
     width: 60vw;
-    position: fixed;
-    left: 35vw;
-    top: 35vh;
+    margin: 20vh auto;
 }
-.main-page  {
-    position:fixed ;
-    left: 30vw;
-    top: 30vh;
-}
-h1,h2,h3{
+
+
+h1,h2{
     font-size: 2em;
     font-family: "Press Start 2P", system-ui;
     color:white;
@@ -30,11 +22,10 @@ h4{
     color:white;
 }
 .console-apps {
-    display: flex;
+    display: none;
     justify-content: start;
     margin: 2em;
     width: 50vw;
-
 }
 article {
     border: 2px solid white;
@@ -43,18 +34,27 @@ article {
     margin: 1em;
     border-radius: 20px;
     width: 8em;
+    background-color: rgba(0, 0, 0, 0.663);
+    transition:0.5s;
+}
+article:hover {
+    transform: scale(1.5);
+    transition: 0.5s;
+}
+article:active {
+    background-color: rgb(0, 0, 0);
+    transition: 0.01s;
 }
 article h4 {
     text-align: center;
 }
-#blinking-dash {
+#blinking-dash-big {
     animation-name: blinking;
     animation-duration: 1s;
     animation-iteration-count: infinite;
 }
 .console-run {
     border: 3px solid white;
-    height: 100px;
     display: none;
 }
 
@@ -67,5 +67,30 @@ article h4 {
     border: 1px solid white;
     width: fit-content;
     color: white;
-
+}
+.text-box{
+    width: 60vw;
+    height: 20vh;
+    border: 2px solid white;
+    margin: 2vh 0;
+}
+p {
+    font-family: "Press Start 2P", system-ui;
+    color: white;
+    width: 50vw;
+    margin: 1vh 2vw;
+    display: inline;
+}
+.blinking-dash-small{
+    display: none;
+    animation: blinking;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+}
+.line-separator{
+    color:black;
+    width: 60vw;
+    height: 1px;
+    margin: 0;
+    display: inline-block;
 }
