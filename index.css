@@ -1,0 +1,71 @@
+body{
+    background-color: black;
+}
+main {
+display: none;
+}
+.console-display {
+    width: 60vw;
+    position: fixed;
+    left: 35vw;
+    top: 35vh;
+}
+.main-page  {
+    position:fixed ;
+    left: 30vw;
+    top: 30vh;
+}
+h1,h2,h3{
+    font-size: 2em;
+    font-family: "Press Start 2P", system-ui;
+    color:white;
+    display: inline;
+}
+h3 {
+    margin: 0 auto;
+    display: inline;
+}
+h4{
+    font-family: "Press Start 2P", system-ui;
+    color:white;
+}
+.console-apps {
+    display: flex;
+    justify-content: start;
+    margin: 2em;
+    width: 50vw;
+
+}
+article {
+    border: 2px solid white;
+    height: 6em;
+    padding: 2em;
+    margin: 1em;
+    border-radius: 20px;
+    width: 8em;
+}
+article h4 {
+    text-align: center;
+}
+#blinking-dash {
+    animation-name: blinking;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+}
+.console-run {
+    border: 3px solid white;
+    height: 100px;
+    display: none;
+}
+
+@keyframes blinking {
+    0% {opacity: 0%;}
+    49% {opacity: 0%;}
+    50% {opacity: 100%;}
+}
+.test {
+    border: 1px solid white;
+    width: fit-content;
+    color: white;
+
+}
