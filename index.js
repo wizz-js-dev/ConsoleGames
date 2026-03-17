@@ -1,17 +1,16 @@
 const textOut = document.createElement('div');
-const nextLine=document.createElement('p');
-nextLine.className='line-separator';
-nextLine.innerText='-----';
 textOut.className = 'text-box';
+const inputBox=document.querySelector('.user-input');
+const inputValue=document.createElement('p');
+inputValue.className='input-p';
 const consoleApps = document.querySelector('.console-apps');
-const button = document.querySelector('#button');
+const button = document.querySelector('.button');
 const blinkingDashBig = document.querySelector('#blinking-dash-big');
 const blinkingDashSmall = document.querySelector('.blinking-dash-small');
 const pageTitle = document.querySelector('.page-title');
 const witheringDungeon = document.querySelector('.withering-dungeon');
 const titles = ['>Press enter...', '>Choose a console game', '>The Withering Dungeon'];
 let currentTitle = titles[0];
-
 const textSlideIn = (elem, title, dash) => {
     for (let i = 0; i < title.length; i++) {
         setTimeout(() => {
@@ -45,10 +44,14 @@ function withDungClick() {
 //a div with p's adds a new p on each click. when number of p's is a certain number, delete the first one
 function createTextOut() {
     blinkingDashBig.after(textOut);
+    textOut.after(inputBox);
+    inputBox.style.display='flex';
 }
 function textDisplay(e) {
+    // textOut.appendChild(inputValue);
     if (e.key === 'Enter') {
-        // textOut.append(nextLine);
+        inputValue.innerText='';
+        inputValue.remove();
         if(textOut.querySelectorAll('p').length===8){
             textOut.querySelectorAll('p')[0].remove();
         };
@@ -56,10 +59,19 @@ function textDisplay(e) {
         //what if the keydown passed the  key to the actual console app and thats how it was played..???
         blinkingDashBig.style.display = 'none';
         const newLine = document.createElement('p');
-        const testText = 'This should come in letter by letter';
+        const testText = 'Words here:';
+        //Next steps: host the console application on a web api and create a ui to interact with it. Allow user to play the game from the browser as if it was the terminal
         textOut.appendChild(newLine);
         blinkingDashSmall.style.display = 'inline';
         textSlideIn(newLine, testText, blinkingDashSmall);
+        
+        
+    }else{
+        userInput(e.key);
     }
+}
+function userInput (key){
+    inputValue.innerText+=key;
+    document.querySelector('.input-box').appendChild(inputValue);
 }
 document.addEventListener('keydown', switchPage);

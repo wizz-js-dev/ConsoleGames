@@ -14,7 +14,9 @@ h1,h2{
     display: inline;
 }
 h3 {
-    margin: 0 auto;
+    font-size: 1.5em;
+    font-family: "Press Start 2P", system-ui;
+    color:white;
     display: inline;
 }
 h4{
@@ -78,8 +80,20 @@ p {
     font-family: "Press Start 2P", system-ui;
     color: white;
     width: 50vw;
-    margin: 1vh 2vw;
     display: inline;
+}
+.input-p{
+    color: rgb(0, 255, 0);
+    font-size: 1.5em;
+    margin: 0;
+}
+.input-box{
+  border: 2px solid white;
+    padding: 0.2em;
+}
+.user-input{
+    display: none;
+    align-items: center;
 }
 .blinking-dash-small{
     display: none;
