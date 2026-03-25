@@ -1,0 +1,147 @@
+@page "/wither"
+@using AutoFocusBlazorApp
+@using Microsoft.AspNetCore.Mvc.RazorPages
+@using Microsoft.AspNetCore.Mvc.RazorPages.Infrastructure
+@rendermode InteractiveServer
+@using System.Timers
+@inject IJSRuntime JS
+@inject NavigationManager NavigationManager
+<div class="text-focus-box" @ref="focusBox" tabindex="0" @onclick="WrongClick" @onkeydown="KeyPressed"></div>
+
+<h1 class="game-title">@title</h1>
+<h2 class="blinking-dash" hidden="@Hide">_</h2>
+@if(ShowDescription){
+    <div class="text-block">
+        <p class="body-text">@Description</p><p class="blinking-dash">_</p>
+    </div> 
+}
+@if(ShowOptions){
+    <div class="game-choices @Fade">
+        <article class="game">
+            <p class="keyboard">0</p>
+            <h3>See code on Github</h3>
+        </article>
+        <article class="game">
+            <p class="keyboard">1</p>
+            <h3>Play The Game</h3>
+        </article>
+        <article class="game">
+            <p class="keyboard">2</p>
+            <h3>Go Back</h3>
+        </article>
+    </div>
+}
+@if (BadClick)
+{
+    <p class="@Shown">Press Enter to continue..</p>
+}
+@code {
+    private ElementReference focusBox;
+    private bool ShowOptions=false;
+    private string? Fade;
+    private string? Description="";
+    private bool BadClick = false;
+    private Timer? timer;
+    private int DisplayLevel=0;
+    private string? Shown;
+    private bool Hide=false;
+    private Timer? textTimer;
+    private string title = "";
+    private int counter = 0;
+    private string WDTitle=">The Withering Dungeon";
+    private bool ShowDescription=false;
+    private string WDDesc="Step into the withering dungeon to discover what lies within. Find treasures along the way, solve puzzles and investigate a strange whisper that seems to be coming from the very walls.. This was my first major project, following my training in software development. Enjoy!";
+    protected override void OnInitialized()
+    {
+        TextDisplay(WDTitle,"title");
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.FocusAsync(focusBox);
+        }
+    }
+    private void TextDisplay(string text, string element)
+    {
+        counter = 0;
+        textTimer = new Timer();
+        textTimer.Interval = 50;
+        switch(element){
+            case "title":
+            title = "";
+            textTimer.Elapsed += TitleHandler;
+            break;
+            case "description":
+            textTimer.Elapsed+=DescriptionHandler;
+            break;
+        }
+        textTimer.Enabled = true;
+    }
+
+    private void TitleHandler(object? sender, ElapsedEventArgs e)
+    {
+        if (counter < WDTitle.Length)
+        {
+            title += WDTitle[counter];
+            counter++;
+            InvokeAsync(() =>
+            {
+                StateHasChanged();
+            });
+        }
+        CheckTextDisplay(title, WDTitle);
+    }
+    private void DescriptionHandler(object? sender,ElapsedEventArgs e){
+        if (counter < WDDesc.Length)
+        {
+            Description += WDDesc[counter];
+            counter++;
+            InvokeAsync(() =>{StateHasChanged();});
+        }
+        CheckTextDisplay(Description, WDDesc);
+    }
+    private void CheckTextDisplay(string toText, string fromText)
+    {
+        if (toText.Length == fromText.Length)
+        {
+            textTimer.Enabled = false;
+        }
+    }
+    private void KeyPressed(KeyboardEventArgs e){
+        if(e.Key=="Enter"&&DisplayLevel==0)
+        {
+            ShowDescription=true;
+            Hide=true;
+            TextDisplay(WDDesc,"description");
+            DisplayLevel++;
+        } else
+        if(e.Key=="Enter"&&DisplayLevel==1){
+            ShowOptions=true;
+            Fade="fade-in";
+            InvokeAsync(() => { StateHasChanged(); });
+        }
+        if(e.Key=="2"){
+            NavigationManager.NavigateTo("/");
+        }
+    }
+    private void WrongClick()
+    {
+        BadClick = true;
+        Shown = "pop-up";
+        timer = new Timer();
+        timer.Interval = 3000;
+        timer.Elapsed += PopUpHandler;
+        timer.Enabled = true;
+    }
+    private void PopUpHandler(object? sender, ElapsedEventArgs e)
+    {
+        Shown = "no";
+        BadClick = false;
+        InvokeAsync(() =>
+            {
+                StateHasChanged();
+            });
+        timer.Enabled = false;
+    }
+}

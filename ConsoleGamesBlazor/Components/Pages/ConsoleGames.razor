@@ -1,0 +1,156 @@
+@page "/"
+@using AutoFocusBlazorApp
+@using Microsoft.AspNetCore.Mvc.RazorPages
+@using Microsoft.AspNetCore.Mvc.RazorPages.Infrastructure
+@rendermode InteractiveServer
+@using System.Timers
+@inject IJSRuntime JS
+@inject NavigationManager NavigationManager
+<div class="text-focus-box" @ref="focusBox" tabindex="0" @onclick="WrongClick" @onkeydown="KeyPressed"></div>
+
+<div class="centre-box">
+    <h1 class="ShowText-title">@title</h1>
+    <h2 class="blinking-dash">_</h2>
+</div>
+@if (GamesVisible)
+{
+    <div class="game-choices @Fade">
+        <article class="game">
+            <p class="keyboard">0</p>
+            <h3>The Withering Dungeon</h3>
+        </article>
+        <article class="game">
+            <p class="keyboard">1</p>
+            <h3>Another Console Game</h3>
+        </article>
+    </div>
+}
+@if (BadClick)
+{
+    <p class="@Shown">Use Keyboard To Choose..</p>
+}
+
+@* <button @onclick="">Test</button> *@
+
+
+
+@code {
+    private ElementReference focusBox;
+    private Timer? timer;
+    private Timer? textTimer;
+    private int counter = 0;
+    private int ShowText = 0;
+    private string title = "";
+    private string word = ">Press Enter...";
+    private bool GamesVisible = false;
+    private bool BadClick = false;
+    private string? Shown;
+    private string[] displayText ={
+        ">Press Enter...",
+        ">Choose a Console Game"
+    };
+    private string? Fade;
+    private string? EnteredKey;
+
+    protected override void OnInitialized()
+    {
+        TextDisplay(displayText[ShowText]);
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.FocusAsync(focusBox);
+        }
+    }
+    private void TextDisplay(string text)
+    {
+        counter = 0;
+        title = "";
+        textTimer = new Timer();
+        textTimer.Interval = 50;
+        textTimer.Elapsed += TextHandler;
+        textTimer.Enabled = true;
+    }
+    private void TextHandler(object? sender, ElapsedEventArgs e)
+    {
+        
+        if (counter < displayText[ShowText].Length)
+        {
+            title += displayText[ShowText][counter];
+            counter++;
+            InvokeAsync(() =>
+            {
+                StateHasChanged();
+            });
+        }
+        CheckTitleDisplay(title, displayText[ShowText]);
+
+        
+    }
+    private void HandleTimer(object? sender, ElapsedEventArgs e)
+    {
+        if (counter < word.Length)
+        {
+            title += word[counter];
+            counter++;
+            InvokeAsync(() =>
+            {
+                StateHasChanged();
+            });
+        }
+    }
+    private void KeyPressed(KeyboardEventArgs e)
+    {
+    
+        EnteredKey=e.Key;
+        InvokeAsync(() => { StateHasChanged(); });
+        switch(e.Key)
+        {
+            case "Enter":
+            TextDisplay(displayText[ShowText]);
+            if (ShowText < displayText.Length - 1)
+            {
+                ShowText++;
+            }
+            if (displayText[ShowText] == ">Choose a Console Game")
+            {
+                GamesVisible = true;
+                Fade = "fade-in";
+                InvokeAsync(() => { StateHasChanged(); });
+            }
+            break;
+            case "0":
+            NavigationManager.NavigateTo("wither");
+            break;
+            case "1":
+            break;
+        }
+    }
+    private void CheckTitleDisplay(string title, string word)
+    {
+        if (title.Length == word.Length)
+        {
+            textTimer.Enabled = false;
+        }
+    }
+    private void WrongClick()
+    {
+        BadClick = true;
+        Shown = "pop-up";
+        timer = new Timer();
+        timer.Interval = 3000;
+        timer.Elapsed += PopUpHandler;
+        timer.Enabled = true;
+    }
+    private void PopUpHandler(object? sender, ElapsedEventArgs e)
+    {
+        Shown = "no";
+        BadClick = false;
+        InvokeAsync(() =>
+            {
+                StateHasChanged();
+            });
+        timer.Enabled = false;
+    }
+}

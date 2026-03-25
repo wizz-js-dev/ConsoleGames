@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "9oEt28/HyxQ=",
+  "success": true,
+  "projectFilePath": "/media/strangewise/Strange HD/Programming/Websites/ConsoleGames/ConsoleGamesBlazor/ConsoleGamesBlazor.csproj",
+  "expectedPackageFiles": [
+    "/home/strangewise/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.3/microsoft.aspnetcore.app.internal.assets.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
